@@ -166,6 +166,7 @@ function App() {
             <WrapItem><Button size="sm" colorScheme="blue" onClick={() => insertColorCode('5')}>Light Blue</Button></WrapItem>
             <WrapItem><Button size="sm" colorScheme="pink" onClick={() => insertColorCode('6')}>Pink</Button></WrapItem>
             <WrapItem><Button size="sm" colorScheme="yellow" onClick={() => insertColorCode('7')}>Yellow</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="purple" onClick={() => insertColorCode('8')}>Purple</Button></WrapItem>
             <WrapItem><Button size="sm" colorScheme="red" onClick={() => insertColorCode('9')}>Dark Red</Button></WrapItem>
             <WrapItem><Button size="sm" colorScheme="purple" onClick={() => insertRainbow()}>Rainbow</Button></WrapItem>
           </Wrap>

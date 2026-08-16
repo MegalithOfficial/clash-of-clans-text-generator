@@ -25,6 +25,8 @@ const ColoredTextRenderer = ({ parts }) => {
                   return 'pink';
                 case 7:
                   return 'yellow';
+                case 8:
+                  return 'purple';
                 case 9:
                   return 'darkred';
                 default:
