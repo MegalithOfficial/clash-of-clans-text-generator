@@ -34,9 +34,9 @@ const ColoredTextRenderer = ({ parts }) => {
       };
 
       return (
-        <Box border="1px solid black" p="4" borderRadius="md">
+        <Box border="1px solid black" p="4" borderRadius="md" whiteSpace="pre-wrap" wordBreak="break-word">
           {parts.map((segment, index) => (
-            <Text key={index} color={getColorFromCode(segment.code)}>
+            <Text as="span" key={index} display="inline" color={getColorFromCode(segment.code)}>
               {segment.text.replace(/<\/?[^>]+(>|$)/g, '')}
             </Text>
           ))}
