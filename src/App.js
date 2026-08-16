@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Box, Textarea, Button, Flex, Text, Heading, Icon, Input } from '@chakra-ui/react';
+import { Box, Textarea, Button, Flex, Wrap, WrapItem, Text, Heading, Icon, Input, Container, VStack } from '@chakra-ui/react';
 import ColoredTextRenderer from "./ColoredTextRenderer"
 import { FaGithub } from 'react-icons/fa';
 import { ChromePicker } from 'react-color';
@@ -23,10 +23,6 @@ function App() {
 
   const handleColorBoxClick = () => {
     setShowColorPicker(!showColorPicker);
-  };
-
-  const handleColorPickerClose = () => {
-    setShowColorPicker(false);
   };
 
   const handleAddColor = () => {
@@ -78,7 +74,7 @@ function App() {
 
     let rainbowText = '';
     for (let i = 0; i < inputText.length; i++) {
-      const colorCode = (i % 7) + 1;
+      const colorCode = (i % 8) + 1;
       rainbowText += `<c${colorCode}>${inputText[i]}</c>`;
     }
 
@@ -154,71 +150,93 @@ function App() {
   };
 
   return (
-    <Box bg="gray.800" h="100vh" display="flex" justifyContent="center" alignItems="center">
-      <Box bg="lightgray" p="4" borderRadius="md">
-        <Heading as="h1" textAlign="center" mb="4">Text Generator for Clash of Clans</Heading>
-        <Flex mb="4">
-          <Button colorScheme="blackAlpha" onClick={() => insertColorCode('0')} mr="2">Black</Button>
-          <Button colorScheme="whiteAlpha" bg="black" color="white" onClick={() => insertColorCode('1')} mr="2">White</Button>
-          <Button colorScheme="red" onClick={() => insertColorCode('2')} mr="2">Light Red</Button>
-          <Button colorScheme="green" onClick={() => insertColorCode('3')} mr="2">Green</Button>
-          <Button colorScheme="blue" onClick={() => insertColorCode('4')} mr="2">Blue</Button>
-          <Button colorScheme="blue" onClick={() => insertColorCode('5')} mr="2">Light Blue</Button>
-          <Button colorScheme="pink" onClick={() => insertColorCode('6')} mr="2">Pink</Button>
-          <Button colorScheme="yellow" onClick={() => insertColorCode('7')} mr="2">Yellow</Button>
-          <Button colorScheme="red" onClick={() => insertColorCode('9')} mr="2">Dark Red</Button>
-          <Button colorScheme="purple" onClick={() => insertRainbow()}>Rainbow</Button>
-        </Flex>
-        <Flex justifyContent="space-between" alignItems="center" mb="4">
-          <Text fontSize="xx-large">Preview:</Text>
-          <Flex alignItems="center">
-            <Box
-              w="20px"
-              h="20px"
-              bg={color}
-              border="1px solid black"
-              onClick={handleColorBoxClick}
-              cursor="pointer"
-            />
-            {showColorPicker && (
-              <Box position="absolute" zIndex="1" mt="-5rem" onBlur={handleColorPickerBlur}>
-                <ChromePicker
-                  color={color}
-                  onChange={handleColorPickerChange}
-                  onChangeComplete={handleColorBoxClick}
-                />
-              </Box>
-            )}
-            <Input
-              type="text"
-              value={color}
-              onChange={handleInputChange}
-              placeholder="Enter color code"
-              ml="2"
-            />
-            <Button onClick={handleAddColor} ml="2">Add Color</Button>
+    <Box bg="gray.800" minH="100vh" py={{ base: 6, md: 10 }} px={{ base: 3, md: 4 }}>
+      <Container maxW="container.md" p={0}>
+        <Box bg="lightgray" p={{ base: 4, md: 6 }} borderRadius="md" position="relative">
+          <Heading as="h1" size={{ base: 'lg', md: 'xl' }} textAlign="center" mb="4">
+            Text Generator for Clash of Clans
+          </Heading>
+
+          <Wrap mb="4" spacing="2" justify="center">
+            <WrapItem><Button size="sm" colorScheme="blackAlpha" onClick={() => insertColorCode('0')}>Black</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="whiteAlpha" bg="black" color="white" onClick={() => insertColorCode('1')}>White</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="red" onClick={() => insertColorCode('2')}>Light Red</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="green" onClick={() => insertColorCode('3')}>Green</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="blue" onClick={() => insertColorCode('4')}>Blue</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="blue" onClick={() => insertColorCode('5')}>Light Blue</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="pink" onClick={() => insertColorCode('6')}>Pink</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="yellow" onClick={() => insertColorCode('7')}>Yellow</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="purple" onClick={() => insertColorCode('8')}>Purple</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="red" onClick={() => insertColorCode('9')}>Dark Red</Button></WrapItem>
+            <WrapItem><Button size="sm" colorScheme="purple" onClick={() => insertRainbow()}>Rainbow</Button></WrapItem>
+          </Wrap>
+
+          <Flex
+            direction={{ base: 'column', md: 'row' }}
+            justifyContent="space-between"
+            alignItems={{ base: 'stretch', md: 'center' }}
+            gap="3"
+            mb="4"
+          >
+            <Text fontSize={{ base: 'xl', md: 'xx-large' }}>Preview:</Text>
+
+            <Flex alignItems="center" position="relative" wrap="wrap" gap="2">
+              <Box
+                w="20px"
+                h="20px"
+                flexShrink={0}
+                bg={color}
+                border="1px solid black"
+                onClick={handleColorBoxClick}
+                cursor="pointer"
+              />
+              {showColorPicker && (
+                <Box position="absolute" zIndex="10" top="calc(100% + 8px)" left="0" onBlur={handleColorPickerBlur}>
+                  <ChromePicker
+                    color={color}
+                    onChange={handleColorPickerChange}
+                    onChangeComplete={handleColorBoxClick}
+                  />
+                </Box>
+              )}
+              <Input
+                type="text"
+                value={color}
+                onChange={handleInputChange}
+                placeholder="Enter color code"
+                w={{ base: '120px', md: '150px' }}
+              />
+              <Button size="sm" onClick={handleAddColor}>Add Color</Button>
+            </Flex>
+
+            <Flex gap="2">
+              <Button size="sm" colorScheme="red" onClick={handleReset}>Reset</Button>
+              <Button size="sm" colorScheme="blue" onClick={handleCopyToClipboard}>Copy to clipboard</Button>
+            </Flex>
           </Flex>
-          <Flex>
-            <Button colorScheme="red" onClick={handleReset} mr="2">Reset</Button>
-            <Button colorScheme="blue" onClick={handleCopyToClipboard} mr="2">Copy to clipboard</Button>
-          </Flex>
-        </Flex>
-        <Textarea
-          ref={textAreaRef}
-          value={inputText}
-          onChange={handleInputTextChange}
-          placeholder="Enter your text here..."
-        />
-        <Box mt="4">
-          <ColoredTextRenderer parts={parseColoredText(inputText)} />
+
+          <Textarea
+            ref={textAreaRef}
+            value={inputText}
+            onChange={handleInputTextChange}
+            placeholder="Enter your text here..."
+            bg="white"
+          />
+
+          <Box mt="4" overflowX="auto">
+            <ColoredTextRenderer parts={parseColoredText(inputText)} />
+          </Box>
+
+          <VStack mt="6" spacing="2">
+            <Text fontSize="sm" color="gray" textAlign="center">
+              This site is not associated with Supercell. It is a non-profit, open-source project.
+            </Text>
+            <a href="https://github.com/MegalithOfficial" target="_blank" rel="noopener noreferrer">
+              <Icon as={FaGithub} boxSize="7" color="gray.500" />
+            </a>
+          </VStack>
         </Box>
-        <Text position="absolute" bottom="1" left="50%" transform="translateX(-50%)" color="gray">This site is not associated with Supercell. It is a non-profit, open-source project.</Text>
-        <Box position="absolute" bottom="6" left="50%" transform="translateX(-50%)">
-          <a href="https://github.com/MegalithOfficial" target="_blank" rel="noopener noreferrer">
-            <Icon as={FaGithub} boxSize="8" color="gray.500" />
-          </a>
-        </Box>
-      </Box>
+      </Container>
     </Box>
   );
 }
