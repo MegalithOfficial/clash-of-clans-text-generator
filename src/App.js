@@ -74,7 +74,7 @@ function App() {
 
     let rainbowText = '';
     for (let i = 0; i < inputText.length; i++) {
-      const colorCode = (i % 7) + 1;
+      const colorCode = (i % 8) + 1;
       rainbowText += `<c${colorCode}>${inputText[i]}</c>`;
     }
 
